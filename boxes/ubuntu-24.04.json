@@ -1,0 +1,17 @@
+{
+  "name": "vagrantbox/ubuntu-24.04",
+  "description": "Built from the official Ubuntu 24.04 cloud image (this is not an official Ubuntu box)",
+  "versions": [
+    {
+      "version": "20261213.0",
+      "providers": [
+        {
+          "name": "virtualbox",
+          "url": "https://github.com/mborne/vagrantbox/releases/download/box-ubuntu-24.04-20261213.0/ubuntu-24.04-virtualbox.box",
+          "checksum_type": "sha256",
+          "checksum": "077e288657fa214d1a099a3a7635b98c09e0e1d0fb278ee3262a4f31d13ca9d9"
+        }
+      ]
+    }
+  ]
+}

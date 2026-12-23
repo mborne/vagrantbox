@@ -1,7 +1,8 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
-VAGRANTBOX_BOX        = ENV["VAGRANTBOX_BOX"] || "bento/ubuntu-24.04"
+VAGRANTBOX_DEFAULT_BOX = "vagrantbox/ubuntu-24.04"
+VAGRANTBOX_BOX        = ENV["VAGRANTBOX_BOX"] || VAGRANTBOX_DEFAULT_BOX
 VAGRANTBOX_NUM_NODES  = ENV["VAGRANTBOX_NUM_NODES"] || 4
 VAGRANTBOX_NUM_NODES  = VAGRANTBOX_NUM_NODES.to_i
 VAGRANTBOX_NETWORK    = ENV["VAGRANTBOX_NETWORK"] || "192.168.50"
@@ -29,6 +30,10 @@ Vagrant.configure("2") do |config|
 
   (1..VAGRANTBOX_NUM_NODES).each do |i|
     config.vm.box = VAGRANTBOX_BOX
+    if VAGRANTBOX_BOX == VAGRANTBOX_DEFAULT_BOX
+      # Local path: raw.githubusercontent.com serves JSON as text/plain, which vagrant doesn't handle as a catalog
+      config.vm.box_url = File.expand_path("boxes/ubuntu-24.04.json", __dir__)
+    end
     config.vm.define "vagrantbox-#{i}" do |node|
       node.vm.hostname = "vagrantbox-#{i}"
       node.vm.network "private_network", ip: "#{VAGRANTBOX_NETWORK}.20#{i}"
